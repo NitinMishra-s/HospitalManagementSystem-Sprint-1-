@@ -1,22 +1,20 @@
-Problem Statement: Movie Management System
+Create a Hospital class with the following attributes:
 
-Create a Movie class with the following attributes:
+- Patient ID
+- Patient Name
+- Age
+- Disease
+- Consultation Fee
 
-- Movie ID
-- Movie Name
-- Director Name
-- Genre
-- Ticket Price
 
 Requirements
-
-1. Add a new movie.
-2. Display all movies.
-3. Search movie by Movie ID.
-4. Update movie details.
-5. Delete a movie.
-6. Search movies by genre.
-7. Handle invalid movie ID using custom exception.
-8. Handle duplicate movie ID.
-9. Handle invalid ticket price.
-10. Use a menu-driven application with Scanner.
+1. Add a new patient.
+2. Display all registered patients.
+3. Search patient by Patient ID.
+4. Update patient details.
+5. Delete (remove) a patient.
+6. Search patients by disease.
+7. Handle invalid Patient ID using a custom exception (PatientNotFoundException).
+8. Handle duplicate Patient ID using a custom exception (DuplicatePatientException).
+9. Handle invalid patient age using a custom exception (InvalidAgeException).
+10. Handle invalid consultation fee using a custom exception (InvalidFeeException).
