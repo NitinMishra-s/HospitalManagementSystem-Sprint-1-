@@ -1,201 +1,211 @@
+
 import java.util.HashMap;
 import java.util.InputMismatchException;
 import java.util.Map;
 import java.util.Scanner;
 
-class MovieNotFoundException extends Exception {
-    public MovieNotFoundException(String message) {
+class PatientNotFoundException extends Exception {
+    public PatientNotFoundException(String message) {
         super(message);
     }
 }
 
-class DuplicateMovieException extends Exception {
-    public DuplicateMovieException(String message) {
+class DuplicatePatientException extends Exception {
+    public DuplicatePatientException(String message) {
         super(message);
     }
 }
 
-class InvalidPriceException extends Exception {
-    public InvalidPriceException(String message) {
+class InvalidAgeException extends Exception {
+    public InvalidAgeException(String message) {
         super(message);
     }
 }
 
-class Movie {
-    int movieId;
-    String movieName;
-    String director;
-    String genre;
-    double ticketPrice;
+class InvalidFeeException extends Exception {
+    public InvalidFeeException(String message) {
+        super(message);
+    }
+}
 
-    Movie(int movieId, String movieName,
-          String director, String genre,
-          double ticketPrice) {
+class Hospital {
+    int PatientId;
+    String PatientName;
+    int Age;
+    String Disease;
+    double ConsultationFee;
 
-        this.movieId = movieId;
-        this.movieName = movieName;
-        this.director = director;
-        this.genre = genre;
-        this.ticketPrice = ticketPrice;
+    Hospital(int PatientId, String PatientName,
+          int Age, String Disease,
+          double ConsultationFee ) {
+
+        this.PatientId = PatientId;
+        this.PatientName = PatientName;
+        this.Age = Age;
+        this.Disease = Disease;
+        this.ConsultationFee = ConsultationFee;
     }
 
     void display() {
-        System.out.println("Movie ID: " + movieId);
-        System.out.println("Movie Name: " + movieName);
-        System.out.println("Director: " + director);
-        System.out.println("Genre: " + genre);
-        System.out.println("Ticket Price: " + ticketPrice);
+        System.out.println("Patient ID: " + PatientId);
+        System.out.println("Patient Name: " + PatientName);
+        System.out.println("Age: " + Age);
+        System.out.println("Disease: " + Disease);
+        System.out.println("Consultation Fee: " + ConsultationFee);
         System.out.println("------------------------");
     }
 }
 
-public class MovieManagementSystem {
+public class HospitalManagementSystem {
 //Map<K,V> k-key ,v-value
-    static HashMap<Integer, Movie> movies =
+    static HashMap<Integer, Hospital> Hospitals =
             new HashMap<>();
 
     static Scanner sc = new Scanner(System.in);
 
-    // Add Movie
-    static void addMovie() throws DuplicateMovieException, InvalidPriceException  {
+    // Add Patient
+    static void addPatient() throws DuplicatePatientException, InvalidAgeException, InvalidFeeException  {
 
-        System.out.print("Enter Movie ID: ");
+        System.out.print("Enter Patient ID: ");
         int id = sc.nextInt();
         sc.nextLine();
 
-        if (movies.containsKey(id)) {
-            throw new DuplicateMovieException(
-                    "Movie ID already exists!");
+        if (Hospitals.containsKey(id)) {
+            throw new DuplicatePatientException(
+                    "Patient ID already exists!");
         }
 
-        System.out.print("Enter Movie Name: ");
+        System.out.print("Enter Patient Name: ");
         String name = sc.nextLine();
 
-        System.out.print("Enter Director Name: ");
-        String director = sc.nextLine();
+        System.out.print("Enter Age: ");
+        int Age = sc.nextInt();
 
-        System.out.print("Enter Genre: ");
-        String genre = sc.nextLine();
+        System.out.print("Enter Disease: ");
+        String Disease = sc.next();
 
-        System.out.print("Enter Ticket Price: ");
-        double price = sc.nextDouble();
+        System.out.print("Enter Fee : ");
+        double ConsultationFee = sc.nextDouble();
 
-        if (price <= 0) {
-            throw new InvalidPriceException(
-                    "Ticket price must be greater than zero!");
+        if (ConsultationFee <= 0) {
+            throw new InvalidFeeException(
+                    "Fee must be greater than zero!");
         }
 
-        Movie m = new Movie(id, name, director,
-                            genre, price);
+        Hospital m = new Hospital(id, name, Age,
+        		Disease ,ConsultationFee );
 
-        movies.put(id, m);
+        Hospitals.put(id, m);
 
-        System.out.println("Movie added successfully!");
+        System.out.println("Patient Register Succesfully!");
     }
 
-    // Display All Movies
-    static void displayMovies() {
+    // Display All Patient
+    static void displayPatient() {
 
-        if (movies.isEmpty()) {
-            System.out.println("No movies available!");
+        if (Hospitals.isEmpty()) {
+            System.out.println("No Patient Register!");
             return;
         }
 
-        for (Map.Entry<Integer, Movie> entry :
-                movies.entrySet()) {
+        for (Map.Entry<Integer, Hospital> entry :
+                Hospitals.entrySet()) {
 
             entry.getValue().display();
         }
     }
 
-    // Search Movie
-    static void searchMovie() throws MovieNotFoundException {
+    // Search Patient
+    static void searchPatient() throws PatientNotFoundException {
 
-        System.out.print("Enter Movie ID: ");
+        System.out.print("Enter Patient ID: ");
         int id = sc.nextInt();
 
-        if (!movies.containsKey(id)) {
-            throw new MovieNotFoundException(
-                    "Movie not found!");
+        if (!Hospitals.containsKey(id)) {
+            throw new PatientNotFoundException(
+                    "Patient not found!");
         }
 
-        movies.get(id).display();
+        Hospitals.get(id).display();
     }
 
-    // Update Movie
-    static void updateMovie() throws MovieNotFoundException, InvalidPriceException {
+    // Update Patient
+    static void updatePatient() throws PatientNotFoundException, InvalidAgeException, InvalidFeeException {
 
-        System.out.print("Enter Movie ID: ");
+        System.out.print("Enter Patient ID: ");
         int id = sc.nextInt();
         sc.nextLine();
 
-        if (!movies.containsKey(id)) {
-            throw new MovieNotFoundException(
-                    "Movie not found!");
+        if (!Hospitals.containsKey(id)) {
+            throw new PatientNotFoundException(
+                    "Patient not found!");
         }
 
-        Movie m = movies.get(id);
+        Hospital m = Hospitals.get(id);
 
-        System.out.print("Enter New Movie Name: ");
-        m.movieName = sc.nextLine();
+        System.out.print("Enter New Patient Name: ");
+        m.PatientName = sc.nextLine();
 
-        System.out.print("Enter New Director: ");
-        m.director = sc.nextLine();
+        System.out.print("Enter Age: ");
+        m.Age = sc.nextInt();
 
-        System.out.print("Enter New Genre: ");
-        m.genre = sc.nextLine();
+        System.out.print("Enter Disease: ");
+        m.Disease = sc.next();
 
-        System.out.print("Enter New Ticket Price: ");
-        double price = sc.nextDouble();
+        System.out.print("Enter Consultation Fee: ");
+        double ConsultationFee = sc.nextDouble();
 
-        if (price <= 0) {
-            throw new InvalidPriceException(
-                    "Invalid ticket price!");
+        if (ConsultationFee <= 0) {
+            throw new InvalidFeeException(
+                    "Invalid Fee!");
         }
 
-        m.ticketPrice = price;
+        m.ConsultationFee = ConsultationFee;
 
-        System.out.println("Movie updated successfully!");
+        System.out.println("Patient Register successfully!");
     }
-
-    // Delete Movie
-    static void deleteMovie() throws MovieNotFoundException {
-
-        System.out.print("Enter Movie ID: ");
-        int id = sc.nextInt();
-
-        if (!movies.containsKey(id)) {
-            throw new MovieNotFoundException(
-                    "Movie not found!");
-        }
-
-        movies.remove(id);
-
-        System.out.println("Movie deleted successfully!");
-    }
-
-    // Search by Genre
-    static void searchByGenre() {
+    
+    //Search by Disease
+    static void searchByDisease() {
 
         sc.nextLine();
 
-        System.out.print("Enter Genre: ");
-        String genre = sc.nextLine();
+        System.out.print("Enter Disease: ");
+        String Disease = sc.nextLine();
 
         boolean found = false;
 
-        for (Movie m : movies.values()) {
+        for (Hospital m : Hospitals.values()) {
 
-            if (m.genre.equalsIgnoreCase(genre)) {
+            if (m.Disease.equalsIgnoreCase(Disease)) {
                 m.display();
                 found = true;
             }
         }
 
         if (!found) {
-            System.out.println("No movies found in this genre!");
+            System.out.println("No Patient fount with this Disease!");
         }
     }
+
+    // Delete Patient
+    static void removePatient() throws PatientNotFoundException {
+
+        System.out.print("Enter Patient ID: ");
+        int id = sc.nextInt();
+
+        if (!Hospitals.containsKey(id)) {
+            throw new PatientNotFoundException(
+                    "Patient not found!");
+        }
+
+        Hospitals.remove(id);
+
+        System.out.println("Patient remove successfully!");
+    }
+
+    
+   
 
     public static void main(String[] args) {
 
@@ -203,13 +213,13 @@ public class MovieManagementSystem {
 
         do {
             try {
-                System.out.println("\n===== MOVIE MANAGEMENT SYSTEM =====");
-                System.out.println("1. Add Movie");
-                System.out.println("2. Display All Movies");
-                System.out.println("3. Search Movie");
-                System.out.println("4. Update Movie");
-                System.out.println("5. Delete Movie");
-                System.out.println("6. Search By Genre");
+                System.out.println("\n===== HOSPITAL MANAGEMENT SYSTEM =====");
+                System.out.println("1. Add Patient");
+                System.out.println("2. Display All Patient");
+                System.out.println("3. Search Patient");
+                System.out.println("4. Update Patient");
+                System.out.println("5. Search By Disease");
+                System.out.println("6. Remove Patient");
                 System.out.println("7. Exit");
 
                 System.out.print("Enter Choice: ");
@@ -218,27 +228,27 @@ public class MovieManagementSystem {
                 switch (choice) {
 
                     case 1:
-                        addMovie();
+                        addPatient();
                         break;
 
                     case 2:
-                        displayMovies();
+                        displayPatient();
                         break;
 
                     case 3:
-                        searchMovie();
+                        searchPatient();
                         break;
 
                     case 4:
-                        updateMovie();
+                        updatePatient();
                         break;
 
                     case 5:
-                        deleteMovie();
+                    	searchByDisease();
                         break;
 
                     case 6:
-                        searchByGenre();
+                    	removePatient();
                         break;
 
                     case 7:
@@ -249,9 +259,10 @@ public class MovieManagementSystem {
                         System.out.println("Invalid choice!");
                 }
 
-            } catch (MovieNotFoundException |
-                     DuplicateMovieException |
-                     InvalidPriceException e) {
+            } catch (PatientNotFoundException |
+                     DuplicatePatientException |
+                     InvalidAgeException |
+                     InvalidFeeException e) {
 
                 System.out.println("Error: " + e.getMessage());
 
